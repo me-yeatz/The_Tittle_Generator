@@ -34,6 +34,10 @@ const PBT_LOGO_MAP: Record<string, { src: string; alt: string }> = {
     src: '/assets/aistudio/image_mbsj_logo.png',
     alt: 'Logo Majlis Bandaraya Subang Jaya (MBSJ)',
   },
+  MBKJ: {
+    src: '/assets/aistudio/image_mbkj_logo.png',
+    alt: 'Logo Majlis Perbandaran Kajang (MBKJ)',
+  },
   MPS: {
     src: '/assets/aistudio/image_2d51cdc0.png',
     alt: 'Logo Majlis Perbandaran Selayang (MPS)',

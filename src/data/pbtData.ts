@@ -48,7 +48,7 @@ export const SELANGOR_PBTS: PbtInfo[] = [
   },
   {
     kod: 'MBKJ',
-    namaPenuh: 'Majlis Bandaraya Kajang',
+    namaPenuh: 'Majlis Perbandaran Kajang',
     bandar: 'KAJANG',
     iconKey: 'compass',
     status: PbtStatus.FASA_1_1,
