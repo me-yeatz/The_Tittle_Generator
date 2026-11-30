@@ -47,7 +47,7 @@ export const SELANGOR_PBTS: PbtInfo[] = [
     alamat: 'Persiaran Perpaduan, USJ 5, 47610 Subang Jaya, Selangor Darul Ehsan',
   },
   {
-    kod: 'MBKJ',
+    kod: 'MPKj',
     namaPenuh: 'Majlis Perbandaran Kajang',
     bandar: 'KAJANG',
     iconKey: 'compass',

@@ -442,7 +442,7 @@ export function IntroductionView({
                 {isMs ? '12 PBT di Selangor' : '12 Selangor PBTs'}
               </div>
               <p className="font-mono-tech text-[11px] leading-relaxed text-[#525252]">
-                MBSA, MBPJ, MBSJ, MBKJ, MPK, MPSepang, MPAJ, MPS, MPHS, MPKL, MPKS, MPSB
+                MBSA, MBPJ, MBSJ, MPKj, MPK, MPSepang, MPAJ, MPS, MPHS, MPKL, MPKS, MPSB
               </p>
             </div>
 
