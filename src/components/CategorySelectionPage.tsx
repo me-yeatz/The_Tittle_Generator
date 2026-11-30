@@ -71,7 +71,7 @@ export function CategorySelectionPage({
     {
       id: SubmissionCategory.JALAN_PARIT,
       num: '03',
-      title: 'KERJA JALAN & PARIT',
+      title: 'KERJA JALAN DAN PARIT',
       desc: copy.catRoadDrainDesc,
       active: false,
     },
@@ -222,7 +222,7 @@ export function CategorySelectionPage({
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   aria-pressed={isSelected}
-                  className={`group flex flex-col justify-between border-r border-b border-[#0E0E0E] p-6 text-left transition-colors duration-150 cursor-pointer min-h-[172px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0E0E0E] ${
+                  className={`group flex flex-col justify-between border-r border-b border-[#0E0E0E] p-5 text-left transition-colors duration-150 cursor-pointer min-h-[156px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0E0E0E] ${
                     isSelected
                       ? 'bg-[#0E0E0E] text-[#FFFFFF]'
                       : 'bg-[#FFFFFF] text-[#0E0E0E] hover:bg-[#F4F4F1]'
@@ -231,7 +231,7 @@ export function CategorySelectionPage({
                   <div className="flex items-start justify-between gap-3 w-full">
                     <div className="flex items-center gap-3">
                       <span
-                        className={`flex h-10 w-10 items-center justify-center border ${
+                        className={`flex h-9 w-9 items-center justify-center border ${
                           isSelected
                             ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E0E0E]'
                             : 'border-[#0E0E0E] bg-[#F4F4F1] text-[#0E0E0E]'
@@ -261,8 +261,8 @@ export function CategorySelectionPage({
                     </span>
                   </div>
 
-                  <div className="mt-6">
-                    <div className="font-mono-tech text-sm sm:text-base font-extrabold tracking-tight">
+                  <div className="mt-5">
+                    <div className="font-mono-tech text-xs sm:text-sm font-extrabold tracking-tight">
                       {cat.title}
                     </div>
                     <p
