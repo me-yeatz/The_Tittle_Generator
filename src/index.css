@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FFFFFF;
+  --bg-gallery: #F4F4F1;
+  --bg-ink: #0E0E0E;
+  --ink-primary: #0E0E0E;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --hairline: #D4D4D0;
+  --hairline-strong: #0E0E0E;
+  --error-red: #B91C1C;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--bg-ink);
+    color: var(--bg-paper);
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Swiss International Typographic Style: 0px corners, 1px hairline rules, zero drop shadows */
+.swiss-frame {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 0px;
+}
+
+.swiss-frame-muted {
+  background-color: var(--bg-gallery);
+  border: 1px solid var(--hairline);
+  border-radius: 0px;
+}
+
+.swiss-frame-ink {
+  background-color: var(--bg-ink);
+  color: var(--bg-paper);
+  border: 1px solid var(--bg-ink);
+  border-radius: 0px;
+}
+
+.swiss-input {
+  background-color: #FFFFFF;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 0px;
+  color: var(--ink-primary);
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.swiss-input:focus {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: -1px;
+  background-color: var(--bg-gallery);
+}
+
+.swiss-input-error {
+  border-color: var(--error-red);
+}
+
+.swiss-input-error:focus {
+  outline-color: var(--error-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

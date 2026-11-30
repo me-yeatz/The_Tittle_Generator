@@ -1,0 +1,8 @@
+{
+  "name": "TITTLE — Penjana Tajuk Pelan PBT",
+  "description": "Aplikasi penjana tajuk projek pelan bangunan secara automatik mengikut format rasmi Pihak Berkuasa Tempatan (PBT) Selangor, Malaysia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
