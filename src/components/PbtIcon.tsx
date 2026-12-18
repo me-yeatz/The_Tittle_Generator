@@ -38,6 +38,18 @@ const PBT_LOGO_MAP: Record<string, { src: string; alt: string }> = {
     src: '/assets/aistudio/image_mpkj_logo.png',
     alt: 'Logo Majlis Perbandaran Kajang (MPKj)',
   },
+  MBDK: {
+    src: '/assets/aistudio/image_mbdk_logo.png',
+    alt: 'Logo Majlis Bandaraya Diraja Klang (MBDK)',
+  },
+  MPSepang: {
+    src: '/assets/aistudio/image_mpsepang_logo.png',
+    alt: 'Logo Majlis Perbandaran Sepang (MPSepang)',
+  },
+  MPHS: {
+    src: '/assets/aistudio/image_mphs_logo.png',
+    alt: 'Logo Majlis Perbandaran Hulu Selangor (MPHS)',
+  },
   MPS: {
     src: '/assets/aistudio/image_2d51cdc0.png',
     alt: 'Logo Majlis Perbandaran Selayang (MPS)',

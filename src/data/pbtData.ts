@@ -61,8 +61,8 @@ export const SELANGOR_PBTS: PbtInfo[] = [
     alamat: 'Menara MPKj, Jalan Cempaka Putih, Off Jalan Semenyih, 43000 Kajang, Selangor Darul Ehsan',
   },
   {
-    kod: 'MPK',
-    namaPenuh: 'Majlis Perbandaran Klang',
+    kod: 'MBDK',
+    namaPenuh: 'Majlis Bandaraya Diraja Klang',
     bandar: 'KLANG',
     iconKey: 'anchor',
     status: PbtStatus.FASA_1_2,
@@ -206,6 +206,59 @@ export const WORK_TYPE_OPTIONS: Array<{
     ringkasanMs: 'Pindaan kepada pelan bangunan yang telah diluluskan sebelum ini.',
     ringkasanEn: 'Amendment to previously approved building plans.',
   },
+  {
+    value: WorkType.PERMIT_SEMENTARA,
+    labelMs: 'PERMIT SEMENTARA',
+    labelEn: 'PERMIT SEMENTARA (Provisional Permit)',
+    kodRasmi: 'PERMIT SEMENTARA',
+    ringkasanMs: 'Permohonan binaan sementara kepada bangunan sedia ada (awning, partition dll., bayaran tahunan PBT).',
+    ringkasanEn: 'Temporary structure attached to an existing building (awning, partition, etc.; yearly PBT permit).',
+  },
+  {
+    value: WorkType.BANGUNAN_SEMENTARA,
+    labelMs: 'BANGUNAN SEMENTARA',
+    labelEn: 'BANGUNAN SEMENTARA (Temporary Building)',
+    kodRasmi: 'BANGUNAN SEMENTARA',
+    ringkasanMs: 'Bangunan sementara semasa pembinaan (hoarding, kabin stor, tandas sementara, papan tanda).',
+    ringkasanEn: 'Temporary building during construction (hoarding, site cabin, temporary toilet, signboard).',
+  },
+];
+
+/**
+ * Pilihan jenis binaan sementara bagi format rasmi PERMIT SEMENTARA MBSA.
+ * "LAIN-LAIN" membenarkan pengguna menaip jenis tersuai melalui datalist.
+ */
+export const TEMPORARY_STRUCTURE_OPTIONS: string[] = [
+  'DINDING SESEKAT (PARTITION)',
+  'MEMECAHKAN DINDING PEMISAH (PARTYWALL)',
+  'BUMBUNG SENGKUAP (AWNING)',
+  'SHED TERBUKA',
+  'SHED BERDINDING',
+  'LAIN-LAIN',
+];
+
+/**
+ * Jenis bangunan sedia ada yang diterima dalam format PERMIT SEMENTARA MBSA.
+ */
+export const PERMIT_BUILDING_OPTIONS: string[] = [
+  'KOMPLEKS MEMBELI BELAH',
+  'KILANG',
+  'GUDANG',
+  'KEDAI',
+  'PEJABAT',
+  'PASARAYA',
+];
+
+/**
+ * Pilihan bangunan sementara semasa pembinaan (BANGUNAN SEMENTARA).
+ * Berbeza daripada PERMIT SEMENTARA yang merupakan binaan melekat pada bangunan sedia ada.
+ */
+export const TEMPORARY_BUILDING_OPTIONS: string[] = [
+  'PAPAN DENDENG (HOARDING)',
+  'PAPAN TANDA BINAAN (SIGNBOARD)',
+  'PONDOK PENGAWAL',
+  'KABIN',
+  'LAIN-LAIN',
 ];
 
 export const BUILDING_TYPE_OPTIONS: BuildingOption[] = [
@@ -222,6 +275,9 @@ export const BUILDING_TYPE_OPTIONS: BuildingOption[] = [
 export const INITIAL_FORM_DATA: TitleFormData = {
   pbtKod: 'MBSA',
   jenisKerja: WorkType.CADANGAN_BARU,
+  jenisBinaanSementara: '',
+  jenisBangunanSementara: '',
+  tujuanBangunanSementara: '',
   jenisBangunan: 'Banglo',
   bilanganTingkat: '',
   noLot: '',
@@ -246,6 +302,9 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
     data: {
       pbtKod: 'MBSA',
       jenisKerja: WorkType.TAMBAHAN_UBAHSUAI,
+      jenisBinaanSementara: '',
+      jenisBangunanSementara: '',
+      tujuanBangunanSementara: '',
       jenisBangunan: 'Rumah Teres',
       bilanganTingkat: '2',
       noLot: '',
@@ -266,6 +325,9 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
     data: {
       pbtKod: 'MBSA',
       jenisKerja: WorkType.CADANGAN_BARU,
+      jenisBinaanSementara: '',
+      jenisBangunanSementara: '',
+      tujuanBangunanSementara: '',
       jenisBangunan: 'Banglo',
       bilanganTingkat: '2',
       noLot: '1234',
@@ -286,9 +348,58 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
     data: {
       pbtKod: 'MBSA',
       jenisKerja: WorkType.PINDAAN_PELAN,
+      jenisBinaanSementara: '',
+      jenisBangunanSementara: '',
+      tujuanBangunanSementara: '',
       jenisBangunan: 'Kilang',
       bilanganTingkat: '1',
       noLot: '8802',
+      noRumah: '5',
+      namaJalan: 'Jalan Perusahaan 23/4',
+      namaTaman: '',
+      seksyen: '23',
+      poskod: '40300',
+      namaPemilik: 'Syarikat Kejuruteraan Setia Jaya Sdn. Bhd.',
+    },
+  },
+  {
+    id: 'permit-sementara-shed',
+    labelMs: 'Permit Sementara (Shed Berdinding)',
+    labelEn: 'Provisional Permit (Walled Shed)',
+    ringkasanMs: 'Permit Sementara · Gudang sedia ada, Seksyen 23',
+    ringkasanEn: 'Provisional Permit · Existing warehouse, Section 23',
+    data: {
+      pbtKod: 'MBSA',
+      jenisKerja: WorkType.PERMIT_SEMENTARA,
+      jenisBinaanSementara: 'SHED BERDINDING',
+      jenisBangunanSementara: '',
+      tujuanBangunanSementara: '',
+      jenisBangunan: 'GUDANG',
+      bilanganTingkat: '1',
+      noLot: '',
+      noRumah: '5',
+      namaJalan: 'Jalan Perusahaan 23/4',
+      namaTaman: '',
+      seksyen: '23',
+      poskod: '40300',
+      namaPemilik: 'Syarikat Kejuruteraan Setia Jaya Sdn. Bhd.',
+    },
+  },
+  {
+    id: 'bangunan-sementara-hoarding',
+    labelMs: 'Bangunan Sementara (Papan Dendeng)',
+    labelEn: 'Temporary Building (Hoarding)',
+    ringkasanMs: 'Bangunan Sementara · Hoarding tapak pembinaan, Seksyen 23',
+    ringkasanEn: 'Temporary Building · Construction hoarding, Section 23',
+    data: {
+      pbtKod: 'MBSA',
+      jenisKerja: WorkType.BANGUNAN_SEMENTARA,
+      jenisBinaanSementara: '',
+      jenisBangunanSementara: 'PAPAN DENDENG (HOARDING)',
+      tujuanBangunanSementara: 'KERJA PEMBANGUNAN BANGUNAN BARU',
+      jenisBangunan: 'Banglo',
+      bilanganTingkat: '',
+      noLot: '',
       noRumah: '5',
       namaJalan: 'Jalan Perusahaan 23/4',
       namaTaman: '',

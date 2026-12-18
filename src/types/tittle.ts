@@ -16,6 +16,8 @@ export enum WorkType {
   CADANGAN_BARU = 'cadangan_baru',
   TAMBAHAN_UBAHSUAI = 'tambahan_ubahsuai',
   PINDAAN_PELAN = 'pindaan_pelan',
+  PERMIT_SEMENTARA = 'permit_sementara',
+  BANGUNAN_SEMENTARA = 'bangunan_sementara',
 }
 
 export enum PbtStatus {
@@ -75,6 +77,9 @@ export interface BuildingOption {
 export interface TitleFormData {
   pbtKod: string;
   jenisKerja: WorkType;
+  jenisBinaanSementara: string;
+  jenisBangunanSementara: string;
+  tujuanBangunanSementara: string;
   jenisBangunan: string;
   bilanganTingkat: string;
   noLot: string;

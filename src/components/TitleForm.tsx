@@ -1,6 +1,12 @@
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { FormEvent } from 'react';
-import { BUILDING_TYPE_OPTIONS, WORK_TYPE_OPTIONS } from '../data/pbtData';
+import {
+  BUILDING_TYPE_OPTIONS,
+  PERMIT_BUILDING_OPTIONS,
+  TEMPORARY_BUILDING_OPTIONS,
+  TEMPORARY_STRUCTURE_OPTIONS,
+  WORK_TYPE_OPTIONS,
+} from '../data/pbtData';
 import { UiCopy } from '../i18n/translations';
 import { Language, TitleFormData, ValidationResult, WorkType } from '../types/tittle';
 
@@ -26,6 +32,10 @@ export function TitleForm({
   onReset,
 }: TitleFormProps) {
   const isAlteration = formData.jenisKerja === WorkType.TAMBAHAN_UBAHSUAI;
+  const isPermit = formData.jenisKerja === WorkType.PERMIT_SEMENTARA;
+  const isTemporaryBuilding = formData.jenisKerja === WorkType.BANGUNAN_SEMENTARA;
+  const hideLot = isAlteration || isPermit || isTemporaryBuilding;
+  const requireHouseNo = hideLot;
 
   const hasError = (field: keyof TitleFormData) =>
     showErrors && validation.missingFields.some((item) => item.field === field);
@@ -84,14 +94,115 @@ export function TitleForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
-          {/* Jenis Bangunan / Rumah* */}
-          <div className="sm:col-span-8">
+        {/* Jenis Binaan Sementara* — khusus PERMIT SEMENTARA */}
+        {isPermit && (
+          <div>
+            <label
+              htmlFor="jenisBinaanSementara"
+              className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
+            >
+              {copy.formTemporaryStructure} <span className="text-[#B91C1C]">*</span>
+            </label>
+            <input
+              id="jenisBinaanSementara"
+              type="text"
+              list="temporary-structure-options"
+              value={formData.jenisBinaanSementara}
+              onChange={(e) => onChange('jenisBinaanSementara', e.target.value)}
+              placeholder={copy.formTemporaryStructurePlaceholder}
+              aria-invalid={hasError('jenisBinaanSementara')}
+              className={`swiss-input w-full px-3.5 py-2.5 text-sm font-medium min-h-[44px] ${
+                hasError('jenisBinaanSementara') ? 'swiss-input-error' : ''
+              }`}
+            />
+            <datalist id="temporary-structure-options">
+              {TEMPORARY_STRUCTURE_OPTIONS.map((option) => (
+                <option key={option} value={option} />
+              ))}
+            </datalist>
+            {hasError('jenisBinaanSementara') && (
+              <p className="mt-1.5 font-mono-tech text-[11px] font-semibold text-[#B91C1C]">
+                {copy.formTemporaryStructureErr}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Bangunan Sementara — jenis & tujuan (khusus BANGUNAN SEMENTARA) */}
+        {isTemporaryBuilding && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                htmlFor="jenisBangunanSementara"
+                className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
+              >
+                {copy.formTemporaryBuilding} <span className="text-[#B91C1C]">*</span>
+              </label>
+              <input
+                id="jenisBangunanSementara"
+                type="text"
+                list="temporary-building-options"
+                value={formData.jenisBangunanSementara}
+                onChange={(e) => onChange('jenisBangunanSementara', e.target.value)}
+                placeholder={copy.formTemporaryBuildingPlaceholder}
+                aria-invalid={hasError('jenisBangunanSementara')}
+                className={`swiss-input w-full px-3.5 py-2.5 text-sm font-medium min-h-[44px] ${
+                  hasError('jenisBangunanSementara') ? 'swiss-input-error' : ''
+                }`}
+              />
+              <datalist id="temporary-building-options">
+                {TEMPORARY_BUILDING_OPTIONS.map((option) => (
+                  <option key={option} value={option} />
+                ))}
+              </datalist>
+              {hasError('jenisBangunanSementara') && (
+                <p className="mt-1.5 font-mono-tech text-[11px] font-semibold text-[#B91C1C]">
+                  {copy.formTemporaryBuildingErr}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="tujuanBangunanSementara"
+                className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
+              >
+                {copy.formTemporaryBuildingPurpose} <span className="text-[#B91C1C]">*</span>
+              </label>
+              <input
+                id="tujuanBangunanSementara"
+                type="text"
+                value={formData.tujuanBangunanSementara}
+                onChange={(e) => onChange('tujuanBangunanSementara', e.target.value)}
+                placeholder={copy.formTemporaryBuildingPurposePlaceholder}
+                aria-invalid={hasError('tujuanBangunanSementara')}
+                className={`swiss-input w-full px-3.5 py-2.5 text-sm font-medium min-h-[44px] ${
+                  hasError('tujuanBangunanSementara') ? 'swiss-input-error' : ''
+                }`}
+              />
+              {hasError('tujuanBangunanSementara') && (
+                <p className="mt-1.5 font-mono-tech text-[11px] font-semibold text-[#B91C1C]">
+                  {copy.formTemporaryBuildingPurposeErr}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Jenis Bangunan / Rumah — tidak digunakan untuk BANGUNAN SEMENTARA */}
+        {!isTemporaryBuilding && (
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
+            {/* Jenis Bangunan / Rumah* */}
+            <div className="sm:col-span-8">
             <label
               htmlFor="jenisBangunan"
               className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
             >
-              {isAlteration ? copy.formHouseType : copy.formBuildingType}{' '}
+              {isPermit
+                ? copy.formExistingBuilding
+                : isAlteration
+                  ? copy.formHouseType
+                  : copy.formBuildingType}{' '}
               <span className="text-[#B91C1C]">*</span>
             </label>
             <select
@@ -102,13 +213,19 @@ export function TitleForm({
                 hasError('jenisBangunan') ? 'swiss-input-error' : ''
               }`}
             >
-              {BUILDING_TYPE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {language === 'ms'
-                    ? `${opt.labelMs} (${opt.kategoriMs})`
-                    : `${opt.labelEn} (${opt.kategoriEn})`}
-                </option>
-              ))}
+              {isPermit
+                ? PERMIT_BUILDING_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))
+                : BUILDING_TYPE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {language === 'ms'
+                        ? `${opt.labelMs} (${opt.kategoriMs})`
+                        : `${opt.labelEn} (${opt.kategoriEn})`}
+                    </option>
+                  ))}
             </select>
           </div>
 
@@ -118,7 +235,7 @@ export function TitleForm({
               htmlFor="bilanganTingkat"
               className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
             >
-              {copy.formStoreys}
+              {isPermit ? copy.formStoreysExisting : copy.formStoreys}
             </label>
             <input
               id="bilanganTingkat"
@@ -130,19 +247,20 @@ export function TitleForm({
             />
           </div>
         </div>
+        )}
       </fieldset>
 
       {/* Bahagian 02: Butiran Lot / Premis & Lokasi */}
       <fieldset className="p-6 sm:p-8 space-y-6">
         <div className="pb-3 border-b border-[#D4D4D0]">
           <legend className="font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[#0E0E0E]">
-            {isAlteration ? copy.formSec2Alteration : copy.formSec2Lot}
+            {hideLot ? copy.formSec2Alteration : copy.formSec2Lot}
           </legend>
         </div>
 
-        <div className={`grid grid-cols-1 ${isAlteration ? '' : 'sm:grid-cols-2'} gap-5`}>
-          {/* No. Lot / PT* (disembunyikan untuk TAMBAHAN DAN PINDAAN) */}
-          {!isAlteration && (
+        <div className={`grid grid-cols-1 ${hideLot ? '' : 'sm:grid-cols-2'} gap-5`}>
+          {/* No. Lot / PT* (disembunyikan untuk TAMBAHAN DAN PINDAAN & PERMIT SEMENTARA) */}
+          {!hideLot && (
             <div>
               <label
                 htmlFor="noLot"
@@ -175,7 +293,7 @@ export function TitleForm({
               htmlFor="noRumah"
               className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
             >
-              {copy.formHouseNo} {isAlteration && <span className="text-[#B91C1C]">*</span>}
+              {copy.formHouseNo} {requireHouseNo && <span className="text-[#B91C1C]">*</span>}
             </label>
             <input
               id="noRumah"
@@ -183,7 +301,7 @@ export function TitleForm({
               value={formData.noRumah}
               onChange={(e) => onChange('noRumah', e.target.value)}
               placeholder={
-                isAlteration
+                requireHouseNo
                   ? copy.formHousePlaceholderRequired
                   : copy.formHousePlaceholderOptional
               }
@@ -200,7 +318,7 @@ export function TitleForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className={`grid grid-cols-1 ${isPermit ? '' : 'sm:grid-cols-2'} gap-5`}>
           {/* Nama Jalan* */}
           <div>
             <label
@@ -227,23 +345,25 @@ export function TitleForm({
             )}
           </div>
 
-          {/* Nama Taman / Kawasan */}
-          <div>
-            <label
-              htmlFor="namaTaman"
-              className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
-            >
-              {copy.formTaman}
-            </label>
-            <input
-              id="namaTaman"
-              type="text"
-              value={formData.namaTaman}
-              onChange={(e) => onChange('namaTaman', e.target.value)}
-              placeholder={copy.formTamanPlaceholder}
-              className="swiss-input w-full px-3.5 py-2.5 text-sm font-medium min-h-[44px]"
-            />
-          </div>
+          {/* Nama Taman / Kawasan — tidak digunakan dalam format PERMIT SEMENTARA */}
+          {!isPermit && (
+            <div>
+              <label
+                htmlFor="namaTaman"
+                className="block font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[#0E0E0E] mb-2"
+              >
+                {copy.formTaman}
+              </label>
+              <input
+                id="namaTaman"
+                type="text"
+                value={formData.namaTaman}
+                onChange={(e) => onChange('namaTaman', e.target.value)}
+                placeholder={copy.formTamanPlaceholder}
+                className="swiss-input w-full px-3.5 py-2.5 text-sm font-medium min-h-[44px]"
+              />
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

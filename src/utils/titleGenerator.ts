@@ -92,6 +92,19 @@ function formatStorey(rawStorey: string): string | null {
 }
 
 /**
+ * Memformat bilangan tingkat sedia ada bagi templat PERMIT SEMENTARA.
+ * Elak pertindihan seperti "2 TINGKAT TINGKAT SEDIADA".
+ */
+function formatStoreySediaAda(rawStorey: string): string | null {
+  const cleaned = cleanText(rawStorey).toUpperCase();
+  if (!cleaned) return null;
+  if (/TINGKAT SEDIADA$/.test(cleaned)) return cleaned;
+
+  const angka = cleaned.replace(/\bTINGKAT\b.*$/, '').trim();
+  return `${angka || cleaned} TINGKAT SEDIADA`;
+}
+
+/**
  * Memformat jenis rumah untuk templat MBSA Tambahan dan Pindaan
  * Contoh: "Rumah Teres" -> "RUMAH TERES", "Banglo" -> "RUMAH BANGLO"
  */
@@ -138,28 +151,71 @@ function wrapForCadTitleBlock(text: string, maxWidth = 58): string[] {
  */
 export function validateTitleForm(data: TitleFormData): ValidationResult {
   const isAlteration = data.jenisKerja === WorkType.TAMBAHAN_UBAHSUAI;
+  const isPermit = data.jenisKerja === WorkType.PERMIT_SEMENTARA;
+  const isTemporaryBuilding = data.jenisKerja === WorkType.BANGUNAN_SEMENTARA;
 
-  const requiredFields: Array<{
+  type RequiredField = {
     field: keyof TitleFormData;
     labelMs: string;
     labelEn: string;
-  }> = isAlteration
+  };
+
+  const commonFields: RequiredField[] = [
+    { field: 'jenisKerja', labelMs: 'Jenis Kerja', labelEn: 'Work Type' },
+    { field: 'namaJalan', labelMs: 'Nama Jalan', labelEn: 'Street Name' },
+    { field: 'poskod', labelMs: 'Poskod', labelEn: 'Postcode' },
+    {
+      field: 'namaPemilik',
+      labelMs: 'Nama Pemilik / Penyewa Bangunan',
+      labelEn: 'Owner / Tenant Name',
+    },
+  ];
+
+  const requiredFields: RequiredField[] = isTemporaryBuilding
     ? [
-        { field: 'jenisKerja', labelMs: 'Jenis Kerja', labelEn: 'Work Type' },
-        { field: 'jenisBangunan', labelMs: 'Jenis Rumah / Bangunan', labelEn: 'House / Building Type' },
-        { field: 'noRumah', labelMs: 'No. Rumah / Pintu', labelEn: 'House / Unit No.' },
-        { field: 'namaJalan', labelMs: 'Nama Jalan', labelEn: 'Street Name' },
-        { field: 'poskod', labelMs: 'Poskod', labelEn: 'Postcode' },
-        { field: 'namaPemilik', labelMs: 'Nama Pemilik / Penyewa Bangunan', labelEn: 'Owner / Tenant Name' },
+        ...commonFields,
+        {
+          field: 'jenisBangunanSementara',
+          labelMs: 'Jenis Bangunan Sementara',
+          labelEn: 'Temporary Building Type',
+        },
+        {
+          field: 'tujuanBangunanSementara',
+          labelMs: 'Bagi Tujuan',
+          labelEn: 'For The Purpose Of',
+        },
+        { field: 'noRumah', labelMs: 'No. Unit', labelEn: 'Unit No.' },
       ]
-    : [
-        { field: 'jenisKerja', labelMs: 'Jenis Kerja', labelEn: 'Work Type' },
-        { field: 'jenisBangunan', labelMs: 'Jenis Bangunan', labelEn: 'Building Type' },
-        { field: 'noLot', labelMs: 'No. Lot / PT', labelEn: 'Lot / PT No.' },
-        { field: 'namaJalan', labelMs: 'Nama Jalan', labelEn: 'Street Name' },
-        { field: 'poskod', labelMs: 'Poskod', labelEn: 'Postcode' },
-        { field: 'namaPemilik', labelMs: 'Nama Pemilik / Penyewa Bangunan', labelEn: 'Owner / Tenant Name' },
-      ];
+    : isPermit
+      ? [
+          ...commonFields,
+          {
+            field: 'jenisBinaanSementara',
+            labelMs: 'Jenis Binaan Sementara',
+            labelEn: 'Temporary Structure Type',
+          },
+          {
+            field: 'jenisBangunan',
+            labelMs: 'Jenis Bangunan Sedia Ada',
+            labelEn: 'Existing Building Type',
+          },
+          { field: 'noRumah', labelMs: 'DI NO. (Bangunan Sedia Ada)', labelEn: 'DI NO. (Existing Building)' },
+        ]
+      : isAlteration
+        ? [
+            ...commonFields,
+            {
+              field: 'jenisBangunan',
+              labelMs: 'Jenis Rumah / Bangunan',
+              labelEn: 'House / Building Type',
+            },
+            { field: 'noRumah', labelMs: 'No. Unit', labelEn: 'Unit No.' },
+          ]
+        : [
+            ...commonFields,
+            { field: 'jenisBangunan', labelMs: 'Jenis Bangunan', labelEn: 'Building Type' },
+            { field: 'noLot', labelMs: 'No. Lot / PT', labelEn: 'Lot / PT No.' },
+          ];
 
   const missingFields = requiredFields.filter(({ field }) => !cleanText(String(data[field] || '')));
 
@@ -188,7 +244,114 @@ export function generatePlanTitle(data: TitleFormData): GeneratedTitleResult {
   let tajukPenuh = '';
   let notaLogik: SmartRuleNote[] = [];
 
-  if (data.jenisKerja === WorkType.TAMBAHAN_UBAHSUAI) {
+  if (data.jenisKerja === WorkType.BANGUNAN_SEMENTARA) {
+    // Format rasmi MBSA: BANGUNAN SEMENTARA (bangunan sementara semasa pembinaan)
+    const jenisSegmen = cleanText(
+      data.jenisBangunanSementara || '[JENIS BANGUNAN SEMENTARA]',
+    ).toUpperCase();
+    const tujuanSegmen = cleanText(
+      data.tujuanBangunanSementara || '[TUJUAN]',
+    ).toUpperCase();
+    const noRumahDisplay = rumahSegmen ? `DI ${rumahSegmen}` : 'DI NO. [NO. UNIT]';
+
+    const segmenAlamat: string[] = [
+      `CADANGAN MEMBINA BINAAN SEMENTARA ${jenisSegmen} BAGI TUJUAN ${tujuanSegmen}`,
+      noRumahDisplay,
+      jalanSegmen,
+    ];
+
+    if (seksyenSegmen) {
+      segmenAlamat.push(seksyenSegmen);
+    }
+
+    segmenAlamat.push(`${poskod} SHAH ALAM`);
+    segmenAlamat.push(`SELANGOR DARUL EHSAN UNTUK ${namaPemilik}`);
+
+    tajukPenuh = segmenAlamat.join(', ').replace(/\s+/g, ' ').trim();
+
+    notaLogik = [
+      {
+        labelMs: 'Format BANGUNAN SEMENTARA MBSA',
+        labelEn: 'MBSA Temporary Building Format',
+        applied: true,
+        detailMs:
+          'Bangunan sementara semasa pembinaan (papan dendeng, papan tanda, pondok pengawal, kabin). No. Lot dan Tingkat digugurkan.',
+        detailEn:
+          'Temporary building during construction (hoarding, signboard, guard post, cabin). Lot No. and storeys omitted.',
+      },
+      {
+        labelMs: 'Tujuan Dinyatakan',
+        labelEn: 'Purpose Included',
+        applied: Boolean(cleanText(data.tujuanBangunanSementara)),
+        detailMs: `Dinyatakan selepas frasa "BAGI TUJUAN" sebagai "${tujuanSegmen}".`,
+        detailEn: `Rendered after "BAGI TUJUAN" as "${tujuanSegmen}".`,
+      },
+      {
+        labelMs: 'Penukaran Huruf Besar',
+        labelEn: 'Auto Uppercase',
+        applied: true,
+        detailMs: 'Semua aksara ditukar ke HURUF BESAR mengikut piawai title block.',
+        detailEn: 'All characters automatically converted to UPPERCASE for CAD title block standards.',
+      },
+    ];
+  } else if (data.jenisKerja === WorkType.PERMIT_SEMENTARA) {
+    // Format rasmi MBSA: PERMIT SEMENTARA (binaan sementara KEPADA bangunan sedia ada)
+    const strukturSegmen = cleanText(
+      data.jenisBinaanSementara || '[JENIS BINAAN SEMENTARA]',
+    ).toUpperCase();
+    const bangunanSegmen = cleanText(data.jenisBangunan || '[JENIS BANGUNAN SEDIA ADA]').toUpperCase();
+    const tingkatSediaAda = formatStoreySediaAda(data.bilanganTingkat);
+    const noRumahDisplay = rumahSegmen ? `DI ${rumahSegmen}` : 'DI NO. [NO. RUMAH]';
+
+    const segmenAlamat: string[] = [
+      `CADANGAN MEMBINA BINAAN SEMENTARA ${strukturSegmen} KEPADA BANGUNAN ${bangunanSegmen}`,
+    ];
+
+    if (tingkatSediaAda) {
+      segmenAlamat.push(tingkatSediaAda);
+    }
+
+    segmenAlamat.push(noRumahDisplay, jalanSegmen);
+
+    if (seksyenSegmen) {
+      segmenAlamat.push(seksyenSegmen);
+    }
+
+    segmenAlamat.push(`${poskod} SHAH ALAM`);
+    segmenAlamat.push(`SELANGOR DARUL EHSAN UNTUK ${namaPemilik}`);
+
+    tajukPenuh = segmenAlamat.join(', ').replace(/\s+/g, ' ').trim();
+
+    notaLogik = [
+      {
+        labelMs: 'Format PERMIT SEMENTARA MBSA',
+        labelEn: 'MBSA Provisional Permit Format',
+        applied: true,
+        detailMs:
+          'Binaan sementara dicadangkan KEPADA bangunan sedia ada. No. Lot digugurkan; lokasi menggunakan DI NO., jalan dan seksyen.',
+        detailEn:
+          'Temporary structure proposed KEPADA an existing building. Lot No. omitted; location uses DI NO., street and section.',
+      },
+      {
+        labelMs: 'Tingkat Sediada',
+        labelEn: 'Existing Storeys',
+        applied: Boolean(tingkatSediaAda),
+        detailMs: tingkatSediaAda
+          ? `Dinyatakan sebagai "${tingkatSediaAda}" tanpa pertindihan perkataan TINGKAT.`
+          : 'Medan kosong — frasa Tingkat Sediada digugurkan automatik.',
+        detailEn: tingkatSediaAda
+          ? `Rendered as "${tingkatSediaAda}" without repeating the word TINGKAT.`
+          : 'Empty field — the Existing Storeys phrase is omitted automatically.',
+      },
+      {
+        labelMs: 'Penukaran Huruf Besar',
+        labelEn: 'Auto Uppercase',
+        applied: true,
+        detailMs: 'Semua aksara ditukar ke HURUF BESAR mengikut piawai title block.',
+        detailEn: 'All characters automatically converted to UPPERCASE for CAD title block standards.',
+      },
+    ];
+  } else if (data.jenisKerja === WorkType.TAMBAHAN_UBAHSUAI) {
     // Templat rasmi MBSA: TAMBAHAN DAN PINDAAN (tanpa No. Lot)
     const jenisRumah = formatHouseTypeForAlteration(data.jenisBangunan);
     const frasaRumah = tingkatSegmen ? `${jenisRumah} ${tingkatSegmen}` : jenisRumah;

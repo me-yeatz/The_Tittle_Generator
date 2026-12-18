@@ -105,6 +105,10 @@ export function CategorySelectionPage({
         return <Hammer className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case WorkType.PINDAAN_PELAN:
         return <FileCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case WorkType.PERMIT_SEMENTARA:
+        return <FileCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case WorkType.BANGUNAN_SEMENTARA:
+        return <FileCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />;
     }
   };
 
@@ -178,7 +182,7 @@ export function CategorySelectionPage({
 
           {/* Figura Fotografi Meja Lukisan Arkitek */}
           <figure className="border border-[#0E0E0E] bg-[#FFFFFF]">
-            <div className="aspect-[16/10] w-full overflow-hidden bg-[#F4F4F1]">
+            <div className="aspect-[3/2] sm:aspect-[4/3] max-h-56 sm:max-h-64 w-full overflow-hidden bg-[#F4F4F1]">
               {!studioImgFailed ? (
                 <img
                   src={STUDIO_IMAGE_SRC}
@@ -193,8 +197,8 @@ export function CategorySelectionPage({
                 </div>
               )}
             </div>
-            <figcaption className="flex items-center justify-between border-t border-[#0E0E0E] px-4 py-2.5 font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#525252]">
-              <span>FIG. 02 — SUBMISSION DOSSIER</span>
+            <figcaption className="flex items-center justify-between border-t border-[#0E0E0E] px-4 py-2 font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#525252]">
+              <span>FIG. 02</span>
               <span>{selectedPbt.kod}</span>
             </figcaption>
           </figure>

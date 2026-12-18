@@ -16,7 +16,13 @@ import { TermsView } from './components/TermsView';
 import { TitleForm } from './components/TitleForm';
 import { TitleOutputPanel } from './components/TitleOutputPanel';
 import { Toast } from './components/Toast';
-import { INITIAL_FORM_DATA, SAMPLE_PRESETS, SELANGOR_PBTS, WORK_TYPE_OPTIONS } from './data/pbtData';
+import {
+  INITIAL_FORM_DATA,
+  PERMIT_BUILDING_OPTIONS,
+  SAMPLE_PRESETS,
+  SELANGOR_PBTS,
+  WORK_TYPE_OPTIONS,
+} from './data/pbtData';
 import { UI_COPY } from './i18n/translations';
 import {
   AppView,
@@ -37,6 +43,18 @@ import {
 import { generatePlanTitle } from './utils/titleGenerator';
 
 const LANG_STORAGE_KEY = 'tittle_language_v1';
+
+/**
+ * Pastikan jenis bangunan sepadan dengan format jenis kerja yang dipilih.
+ * PERMIT SEMENTARA hanya menerima senarai bangunan sedia ada yang tersendiri.
+ */
+function normalizeBuildingForWorkType(workType: WorkType, building: string): string {
+  const isPermitBuilding = PERMIT_BUILDING_OPTIONS.includes(building);
+  if (workType === WorkType.PERMIT_SEMENTARA) {
+    return isPermitBuilding ? building : PERMIT_BUILDING_OPTIONS[0];
+  }
+  return isPermitBuilding ? INITIAL_FORM_DATA.jenisBangunan : building;
+}
 
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('home');
@@ -110,10 +128,16 @@ export default function App() {
 
   const handleFieldChange = useCallback(
     <K extends keyof TitleFormData>(field: K, value: TitleFormData[K]) => {
-      setFormData((prev) => ({
-        ...prev,
-        [field]: value,
-      }));
+      setFormData((prev) => {
+        const next = { ...prev, [field]: value };
+        if (field === 'jenisKerja') {
+          next.jenisBangunan = normalizeBuildingForWorkType(
+            value as WorkType,
+            prev.jenisBangunan,
+          );
+        }
+        return next;
+      });
     },
     [],
   );
@@ -143,6 +167,7 @@ export default function App() {
         ...prev,
         pbtKod: pbt.kod,
         jenisKerja: workType,
+        jenisBangunan: normalizeBuildingForWorkType(workType, prev.jenisBangunan),
       }));
       setShowErrors(false);
       handleNavigate('generator');
