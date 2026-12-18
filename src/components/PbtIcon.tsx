@@ -46,6 +46,22 @@ const PBT_LOGO_MAP: Record<string, { src: string; alt: string }> = {
     src: '/assets/aistudio/image_mpsepang_logo.png',
     alt: 'Logo Majlis Perbandaran Sepang (MPSepang)',
   },
+  MPAJ: {
+    src: '/assets/aistudio/image_mpaj_logo.png',
+    alt: 'Logo Majlis Perbandaran Ampang Jaya (MPAJ)',
+  },
+  MPKL: {
+    src: '/assets/aistudio/image_mpkl_logo.png',
+    alt: 'Logo Majlis Perbandaran Kuala Langat (MPKL)',
+  },
+  MPKS: {
+    src: '/assets/aistudio/image_mpks_logo.png',
+    alt: 'Logo Majlis Perbandaran Kuala Selangor (MPKS)',
+  },
+  MPSB: {
+    src: '/assets/aistudio/image_mpsb_logo.png',
+    alt: 'Logo Majlis Perbandaran Sabak Bernam (MPSB)',
+  },
   MPHS: {
     src: '/assets/aistudio/image_mphs_logo.png',
     alt: 'Logo Majlis Perbandaran Hulu Selangor (MPHS)',

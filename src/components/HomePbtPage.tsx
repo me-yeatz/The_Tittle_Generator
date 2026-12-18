@@ -1,9 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
 import { SELANGOR_PBTS } from '../data/pbtData';
 import { UiCopy } from '../i18n/translations';
 import { Language, PbtInfo, PbtStatus } from '../types/tittle';
+import { PromoPanel } from './BenefitsSlider';
 import { PbtIcon, hasCustomPbtLogo } from './PbtIcon';
 
 interface HomePbtPageProps {
@@ -12,11 +12,8 @@ interface HomePbtPageProps {
   onSelectPbt: (pbt: PbtInfo) => void;
 }
 
-const HERO_IMAGE_SRC = '/src/assets/images/hero_fig01_tropical.jpeg';
-
 export function HomePbtPage({ language, copy, onSelectPbt }: HomePbtPageProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const heroInitial = prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 };
   const heroAnimate = { opacity: 1, y: 0 };
@@ -97,27 +94,9 @@ export function HomePbtPage({ language, copy, onSelectPbt }: HomePbtPageProps) {
             </motion.div>
           </div>
 
-          {/* Kolum Kanan (7–12): Fotografi Seni Bina Penuh (Full-Bleed Monograph) */}
+          {/* Kolum Kanan (7–12): Panel Promo Berputar (FIG. 01 sebagai fallback) */}
           <div className="lg:col-span-6 relative flex flex-col bg-[#F4F4F1] min-h-[260px] sm:min-h-[340px]">
-            <div className="relative flex-1 overflow-hidden">
-              {!heroImgFailed ? (
-                <img
-                  src={HERO_IMAGE_SRC}
-                  alt="Fasad seni bina moden tropika Malaysia dalam monokrom kontras tinggi"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full min-h-[260px] items-center justify-center bg-[#F4F4F1] p-8 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#525252]">
-                  TITTLE ARCHITECTURAL MONOGRAPH · SELANGOR
-                </div>
-              )}
-            </div>
-            <div className="flex items-center justify-between border-t border-[#0E0E0E] bg-[#FFFFFF] px-4 py-2.5 font-mono-tech text-[10px] font-medium uppercase tracking-[0.12em] text-[#525252]">
-              <span>FIG. 01 — TROPICAL CONCRETE &amp; TIMBER ELEVATION</span>
-              <span>SPEC 1:100</span>
-            </div>
+            <PromoPanel language={language} copy={copy} />
           </div>
         </div>
       </motion.section>
