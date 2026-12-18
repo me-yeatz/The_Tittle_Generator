@@ -3,8 +3,6 @@ import {
   ArrowRight,
   Building2,
   ClipboardCheck,
-  History,
-  Languages,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
@@ -28,7 +26,7 @@ interface PromoSlideCopy {
 const HERO_FALLBACK_IMAGE_SRC = '/src/assets/images/hero_fig01_tropical.jpeg';
 const HERO_FALLBACK_RATIO = '2688 / 1512';
 
-const SLIDE_ICONS: LucideIcon[] = [Building2, Workflow, ClipboardCheck, History, Languages];
+const SLIDE_ICONS: LucideIcon[] = [Building2, Workflow, ClipboardCheck];
 
 interface PromoImage {
   src: string;
