@@ -12,6 +12,8 @@ import { HomePbtPage } from './components/HomePbtPage';
 import { IntroductionView } from './components/IntroductionView';
 import { PbtDirectoryView } from './components/PbtDirectoryView';
 import { PbtIcon, hasCustomPbtLogo } from './components/PbtIcon';
+import { SaveFolderView } from './components/SaveFolderView';
+import { SuratRasmiView } from './components/SuratRasmiView';
 import { TermsView } from './components/TermsView';
 import { TitleForm } from './components/TitleForm';
 import { TitleOutputPanel } from './components/TitleOutputPanel';
@@ -31,14 +33,20 @@ import {
   PbtStatus,
   ProjectHistoryItem,
   SamplePreset,
+  SavedSuratProfile,
+  SuratQuickFillFields,
   TitleFormData,
   WorkType,
 } from './types/tittle';
 import {
   loadFormDraft,
   loadProjectHistory,
+  loadSavedSuratProfiles,
+  loadSuratQuickFillDraft,
   saveFormDraft,
   saveProjectHistory,
+  saveSavedSuratProfiles,
+  saveSuratQuickFillDraft,
 } from './utils/storage';
 import { generatePlanTitle } from './utils/titleGenerator';
 
@@ -68,6 +76,10 @@ export default function App() {
   });
   const [formData, setFormData] = useState<TitleFormData>(() => loadFormDraft());
   const [history, setHistory] = useState<ProjectHistoryItem[]>(() => loadProjectHistory());
+  const [suratFields, setSuratFields] = useState<SuratQuickFillFields>(() => loadSuratQuickFillDraft());
+  const [savedSuratProfiles, setSavedSuratProfiles] = useState<SavedSuratProfile[]>(() =>
+    loadSavedSuratProfiles(),
+  );
   const [inspectedPbt, setInspectedPbt] = useState<PbtInfo>(() => {
     const initial = SELANGOR_PBTS.find((p) => p.kod === loadFormDraft().pbtKod);
     return initial || SELANGOR_PBTS[0];
@@ -82,6 +94,10 @@ export default function App() {
   useEffect(() => {
     saveFormDraft(formData);
   }, [formData]);
+
+  useEffect(() => {
+    saveSuratQuickFillDraft(suratFields);
+  }, [suratFields]);
 
   useEffect(() => {
     try {
@@ -289,15 +305,78 @@ export default function App() {
     triggerToast(copy.toastClearedHistory);
   }, [copy.toastClearedHistory, triggerToast]);
 
+  const handleSaveSuratProfile = useCallback(
+    (fieldsToSave: SuratQuickFillFields) => {
+      const label =
+        fieldsToSave.namaProjek.trim() ||
+        fieldsToSave.namaFirma.trim() ||
+        fieldsToSave.namaPemilik.trim() ||
+        fieldsToSave.rujukanKami.trim() ||
+        (language === 'ms' ? 'Profil Tanpa Tajuk' : 'Untitled Profile');
+
+      const newProfile: SavedSuratProfile = {
+        id: `surat_${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        label,
+        fields: { ...fieldsToSave },
+      };
+
+      setSavedSuratProfiles((prev) => {
+        const updated = [newProfile, ...prev];
+        saveSavedSuratProfiles(updated);
+        return updated;
+      });
+
+      triggerToast(
+        language === 'ms'
+          ? 'Maklumat surat disimpan ke Save Folder'
+          : 'Letter details saved to Save Folder',
+      );
+    },
+    [language, triggerToast],
+  );
+
+  const handleLoadSuratProfile = useCallback(
+    (profile: SavedSuratProfile) => {
+      setSuratFields({ ...profile.fields });
+      handleNavigate('templat-surat');
+      triggerToast(
+        language === 'ms'
+          ? 'Maklumat tersimpan dimuatkan ke Templat Surat'
+          : 'Saved details loaded into Letter Templates',
+      );
+    },
+    [handleNavigate, language, triggerToast],
+  );
+
+  const handleDeleteSuratProfile = useCallback(
+    (id: string) => {
+      setSavedSuratProfiles((prev) => {
+        const updated = prev.filter((item) => item.id !== id);
+        saveSavedSuratProfiles(updated);
+        return updated;
+      });
+      triggerToast(language === 'ms' ? 'Profil tersimpan dipadam' : 'Saved profile deleted');
+    },
+    [language, triggerToast],
+  );
+
+  const handleClearSuratProfiles = useCallback(() => {
+    setSavedSuratProfiles([]);
+    saveSavedSuratProfiles([]);
+    triggerToast(
+      language === 'ms' ? 'Semua profil dalam Save Folder dipadam' : 'Save Folder cleared',
+    );
+  }, [language, triggerToast]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#0E0E0E] overflow-x-hidden">
       <Header
         activeView={activeView}
-        language={language}
         copy={copy}
         historyCount={history.length}
+        savedFolderCount={savedSuratProfiles.length}
         onNavigate={handleNavigate}
-        onChangeLanguage={setLanguage}
         onLoadSample={handleCycleSample}
       />
 
@@ -495,10 +574,33 @@ export default function App() {
         {activeView === 'terma' && (
           <TermsView language={language} onBackHome={() => handleNavigate('home')} />
         )}
+
+        {/* HALAMAN 8: TEMPLAT SURAT RASMI */}
+        {activeView === 'templat-surat' && (
+          <SuratRasmiView
+            language={language}
+            fields={suratFields}
+            onChangeFields={setSuratFields}
+            onSaveProfile={handleSaveSuratProfile}
+            onCopy={handleCopyText}
+          />
+        )}
+
+        {/* HALAMAN 9: SAVE FOLDER */}
+        {activeView === 'save-folder' && (
+          <SaveFolderView
+            profiles={savedSuratProfiles}
+            language={language}
+            onLoadProfile={handleLoadSuratProfile}
+            onDeleteProfile={handleDeleteSuratProfile}
+            onClearAll={handleClearSuratProfiles}
+            onGoToTemplates={() => handleNavigate('templat-surat')}
+          />
+        )}
       </main>
 
       {/* Footer Monograf 12-Kolum */}
-      <footer className="border-t border-[#0E0E0E] bg-[#F4F4F1]">
+      <footer className="no-print border-t border-[#0E0E0E] bg-[#F4F4F1]">
         <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-2.5">
             <div className="inline-flex items-baseline gap-2.5">
@@ -536,7 +638,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => handleNavigate('generator')}
+                onClick={() => handleNavigate('templat-surat')}
                 className="hover:text-[#0E0E0E] cursor-pointer"
               >
                 {copy.navGenerator}
@@ -570,15 +672,40 @@ export default function App() {
               {copy.footerScopeHeading}
             </h3>
             <p className="font-mono-tech text-xs text-[#525252]">{copy.footerScopeText}</p>
-            <div className="inline-flex items-center gap-2 pt-1">
-              <Globe className="h-3.5 w-3.5 text-[#0E0E0E]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => setLanguage(language === 'ms' ? 'en' : 'ms')}
-                className="font-mono-tech text-xs font-bold text-[#0E0E0E] underline underline-offset-4 cursor-pointer"
+            <div className="pt-1">
+              <div
+                role="group"
+                aria-label="Language selection Malay or English"
+                className="inline-flex items-center border border-[#0E0E0E] bg-[#FFFFFF]"
               >
-                {language === 'ms' ? 'Switch to English (EN)' : 'Tukar ke Bahasa Melayu (BM)'}
-              </button>
+                <span className="px-2.5 py-1.5 border-r border-[#D4D4D0] text-[#525252]">
+                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('ms')}
+                  aria-pressed={language === 'ms'}
+                  className={`px-3 py-1.5 font-mono-tech text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    language === 'ms'
+                      ? 'bg-[#0E0E0E] text-[#FFFFFF]'
+                      : 'bg-[#FFFFFF] text-[#525252] hover:text-[#0E0E0E]'
+                  }`}
+                >
+                  BM
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  aria-pressed={language === 'en'}
+                  className={`border-l border-[#0E0E0E] px-3 py-1.5 font-mono-tech text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    language === 'en'
+                      ? 'bg-[#0E0E0E] text-[#FFFFFF]'
+                      : 'bg-[#FFFFFF] text-[#525252] hover:text-[#0E0E0E]'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
             </div>
           </div>
         </div>

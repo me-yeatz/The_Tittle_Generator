@@ -33,9 +33,49 @@ export type AppView =
   | 'category'
   | 'generator'
   | 'preview'
+  | 'templat-surat'
+  | 'save-folder'
   | 'direktori'
   | 'sejarah'
   | 'terma';
+
+export interface SuratQuickFillFields {
+  pbtKod: string;
+  rujukanKami: string;
+  tarikh: string;
+  namaProjek: string;
+  namaPemilik: string;
+  namaPerunding: string;
+  namaFirma: string;
+}
+
+export interface SavedSuratProfile {
+  id: string;
+  createdAt: string;
+  label: string;
+  fields: SuratQuickFillFields;
+}
+
+export type SuratCategory =
+  | 'permohonan'
+  | 'pindaan'
+  | 'permit'
+  | 'ccc'
+  | 'pentadbiran';
+
+export interface SuratRasmiTemplate {
+  id: string;
+  kod: string;
+  kategori: SuratCategory;
+  kategoriMs: string;
+  kategoriEn: string;
+  tajukMs: string;
+  tajukEn: string;
+  ringkasanMs: string;
+  ringkasanEn: string;
+  perkara: string;
+  kandungan: string;
+}
 
 export type PbtIconKey =
   | 'landmark'
