@@ -29,12 +29,35 @@ interface IntroductionViewProps {
   onViewDirectory: () => void;
 }
 
+const TITTLE_ICON_SRC = '/src/assets/images/the_tittle_icon.png';
+
 export function IntroductionView({
   language,
   onStartNow,
   onViewDirectory,
 }: IntroductionViewProps) {
   const isMs = language === 'ms';
+
+  const objectivePoints = [
+    {
+      num: '01',
+      icon: ShieldCheck,
+      title: 'Penyeragaman Tajuk Projek',
+      text: 'Memastikan tajuk pelan arkitektural dijana mengikut format dan keperluan khusus Pihak Berkuasa Tempatan (PBT).',
+    },
+    {
+      num: '02',
+      icon: Clock,
+      title: 'Automasi Proses Penyediaan',
+      text: 'Mempercepatkan penyediaan tajuk projek melalui sistem penjanaan automatik yang mudah dan efisien.',
+    },
+    {
+      num: '03',
+      icon: SpellCheck,
+      title: 'Ketepatan Dokumentasi',
+      text: 'Meminimumkan risiko kesilapan dan memastikan maklumat projek disusun secara tepat, lengkap dan konsisten',
+    },
+  ];
 
   const frictionPoints = isMs
     ? [
@@ -207,89 +230,97 @@ export function IntroductionView({
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-[#0E0E0E] leading-[1.06]">
-              {isMs ? 'Apa itu TITTLE?' : 'What is TITTLE?'}
-            </h1>
+            <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
+              <div className="shrink-0 border border-[#0E0E0E] bg-[#F4F4F1] p-3 sm:p-4 w-fit">
+                <img
+                  src={TITTLE_ICON_SRC}
+                  alt={isMs ? 'Ikon aplikasi TITTLE' : 'TITTLE app icon'}
+                  className="h-20 w-20 sm:h-24 sm:w-24 object-contain"
+                />
+              </div>
+              <div className="space-y-4">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-[#0E0E0E] leading-[1.06]">
+                  {isMs ? 'Apa itu TITTLE?' : 'What is TITTLE?'}
+                </h1>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#525252]">
-              {isMs
-                ? 'TITTLE ialah aplikasi web yang menjana tajuk projek (project title) secara automatik mengikut format spesifik setiap Pihak Berkuasa Tempatan (PBT) di Malaysia. Aplikasi ini direka bentuk oleh seorang arkitek teknikal berpengalaman lebih 10 tahun dalam industri AEC, khusus untuk kegunaan harian arkitek bebas, pelukis pelan, dan firma perunding.'
-                : 'TITTLE is a web application that automatically generates project titles according to the specific format of each Local Authority (PBT) in Malaysia. Designed by a technical architect with over 10 years of experience in the AEC industry, it is tailored for daily use by independent architects, draughtspersons, and consulting firms.'}
-            </p>
+                <p className="text-sm sm:text-base leading-relaxed text-[#525252]">
+                  {isMs
+                    ? 'TITTLE ialah aplikasi berasaskan web yang menjana tajuk projek secara automatik berdasarkan format yang ditetapkan oleh Pihak Berkuasa Tempatan (PBT) di Malaysia. Aplikasi ini direka khusus untuk memudahkan dan mempercepatkan proses penyediaan tajuk pelan arkitektural bagi tujuan penyerahan pelan bangunan.'
+                    : 'TITTLE is a web application that automatically generates project titles according to the specific format of each Local Authority (PBT) in Malaysia. Designed by a technical architect with over 10 years of experience in the AEC industry, it is tailored for daily use by independent architects, draughtspersons, and consulting firms.'}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Infografik Ringkasan Identiti Sistem */}
-          <div className="lg:col-span-5 bg-[#F4F4F1] p-6 sm:p-10 flex flex-col justify-between gap-6">
+          {/* Infografik Pernyataan Masalah */}
+          <div className="lg:col-span-5 bg-[#F4F4F1] p-6 sm:p-10 flex flex-col gap-6">
             <div className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#525252] pb-3 border-b border-[#D4D4D0]">
-              {isMs ? 'FIG. 01 · SPESIFIKASI KEJURUTERAAN' : 'FIG. 01 · SYSTEM SPECIFICATIONS'}
+              FIG. 01 · PROBLEM STATEMENT
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              <div className="border border-[#0E0E0E] bg-[#FFFFFF] p-4 flex items-center gap-4">
-                <span className="flex h-11 w-11 items-center justify-center border border-[#0E0E0E] bg-[#0E0E0E] text-[#FFFFFF] shrink-0">
-                  <Compass className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <div className="font-mono-tech text-xs font-extrabold text-[#0E0E0E]">
-                    {isMs ? '10+ TAHUN PENGALAMAN AEC' : '10+ YEARS AEC EXPERIENCE'}
+            <div className="flex flex-col divide-y divide-[#D4D4D0] border-y border-[#D4D4D0]">
+              {[
+                {
+                  num: '01',
+                  icon: Layers,
+                  title: 'Format PBT Tidak Seragam',
+                  text: 'Perbezaan format dan keperluan tajuk projek antara PBT menyukarkan penyediaan dokumen yang tepat.',
+                },
+                {
+                  num: '02',
+                  icon: Clock,
+                  title: 'Proses Manual Memakan Masa',
+                  text: 'Penyediaan tajuk projek secara manual mengambil masa dan mengurangkan kecekapan kerja.',
+                },
+                {
+                  num: '03',
+                  icon: AlertTriangle,
+                  title: 'Risiko Kesilapan Maklumat',
+                  text: 'Kesilapan atau keciciran butiran projek boleh menyebabkan pembetulan berulang dan melambatkan proses penyerahan pelan',
+                },
+              ].map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <div key={item.num} className="flex items-start gap-4 py-4">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#0E0E0E] bg-[#FFFFFF] text-[#0E0E0E]">
+                      <IconComp className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="space-y-1.5">
+                      <div className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#737373]">
+                        {item.num}
+                      </div>
+                      <h3 className="font-display text-sm font-extrabold leading-snug text-[#0E0E0E]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-[#525252]">{item.text}</p>
+                    </div>
                   </div>
-                  <div className="text-xs text-[#525252]">
-                    {isMs ? 'Direka oleh arkitek teknikal' : 'Engineered by a technical architect'}
-                  </div>
-                </div>
-              </div>
-
-              <div className="border border-[#0E0E0E] bg-[#FFFFFF] p-4 flex items-center gap-4">
-                <span className="flex h-11 w-11 items-center justify-center border border-[#0E0E0E] bg-[#F4F4F1] text-[#0E0E0E] shrink-0">
-                  <Clock className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <div className="font-mono-tech text-xs font-extrabold text-[#0E0E0E]">
-                    {isMs ? 'KURANG 30 SAAT / TAJUK' : 'UNDER 30 SECONDS / TITLE'}
-                  </div>
-                  <div className="text-xs text-[#525252]">
-                    {isMs ? 'Susunan huruf besar automatik' : 'Automated uppercase structuring'}
-                  </div>
-                </div>
-              </div>
-
-              <div className="border border-[#0E0E0E] bg-[#FFFFFF] p-4 flex items-center gap-4">
-                <span className="flex h-11 w-11 items-center justify-center border border-[#0E0E0E] bg-[#F4F4F1] text-[#0E0E0E] shrink-0">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <div className="font-mono-tech text-xs font-extrabold text-[#0E0E0E]">
-                    {isMs ? 'PEMATUHAN TITLE BLOCK CAD' : 'CAD TITLE BLOCK COMPLIANT'}
-                  </div>
-                  <div className="text-xs text-[#525252]">
-                    {isMs ? 'Sedia untuk AutoCAD & Revit' : 'Ready for AutoCAD & Revit'}
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 02 / MENGAPA TITTLE WUJUD? */}
+      {/* 02 / OBJEKTIF UTAMA */}
       <section className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-4 pb-4 border-b border-[#0E0E0E]">
           <div className="lg:col-span-6 flex items-baseline gap-4">
             <span className="font-mono-tech text-sm sm:text-base font-bold text-[#0E0E0E]">02</span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#0E0E0E]">
-              {isMs ? 'Mengapa TITTLE Wujud?' : 'Why Does TITTLE Exist?'}
+              OBJEKTIF UTAMA
             </h2>
           </div>
           <p className="lg:col-span-6 text-sm text-[#525252]">
             {isMs
-              ? 'Dalam urusan harian penghantaran pelan kepada PBT, format tajuk pelan sering menjadi punca kelewatan yang tidak perlu. Pelan yang sepatutnya lulus dengan lancar terpaksa dipulangkan untuk pembetulan (correction) semata kerana:'
-              : 'In daily plan submissions to local authorities, title formatting frequently causes avoidable delays. Plans that should pass smoothly are returned for correction solely because:'}
+              ? 'TITTLE dibangunkan dengan tiga objektif utama untuk menyeragamkan, mempercepatkan dan memperbaiki penyediaan tajuk pelan arkitektural.'
+              : 'TITTLE is built around three core objectives to standardize, accelerate and improve the preparation of architectural plan titles.'}
           </p>
         </div>
 
-        {/* Infografik 4 Punca Pembetulan & Impak */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#0E0E0E] bg-[#FFFFFF]">
-          {frictionPoints.map((item) => {
+        {/* Infografik Objektif Utama */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#0E0E0E] bg-[#FFFFFF]">
+          {objectivePoints.map((item) => {
             const IconComp = item.icon;
             return (
               <div
@@ -313,33 +344,6 @@ export function IntroductionView({
               </div>
             );
           })}
-        </div>
-
-        {/* Infografik Perbandingan Aliran Manual vs TITTLE */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#0E0E0E] bg-[#FFFFFF]">
-          <div className="lg:col-span-6 p-6 bg-[#F4F4F1] border-b lg:border-b-0 lg:border-r border-[#0E0E0E] space-y-3">
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-[0.1em] text-[#B91C1C]">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              <span>{isMs ? 'TANPA PENYERAGAMAN' : 'WITHOUT STANDARDIZATION'}</span>
-            </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-[#0E0E0E]">
-              {isMs
-                ? 'Kesilapan kecil ini bukan sahaja membuang masa, malah ia menjejaskan kredibiliti profesional dan boleh menyebabkan klien kehilangan keyakinan.'
-                : 'These small errors not only waste valuable time, they undermine professional credibility and can erode client confidence.'}
-            </p>
-          </div>
-
-          <div className="lg:col-span-6 p-6 bg-[#0E0E0E] text-[#FFFFFF] space-y-3">
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-[0.1em] text-[#FFFFFF]">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              <span>{isMs ? 'PENYELESAIAN TITTLE' : 'THE TITTLE SOLUTION'}</span>
-            </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-[#D4D4D0]">
-              {isMs
-                ? 'TITTLE wujud untuk menghapuskan masalah ini sepenuhnya dengan semakan logik automatik sebelum pelan diserahkan.'
-                : 'TITTLE exists to eliminate this friction completely with automated rule validation prior to submission.'}
-            </p>
-          </div>
         </div>
       </section>
 
@@ -467,16 +471,16 @@ export function IntroductionView({
               <div className="flex items-center justify-between">
                 <FileText className="h-5 w-5 text-[#0E0E0E]" aria-hidden="true" />
                 <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#737373]">
-                  03 / {isMs ? 'JENIS KERJA' : 'WORK TYPES'}
+                  03 / {isMs ? 'KATEGORI PERMOHONAN' : 'APPLICATION CATEGORIES'}
                 </span>
               </div>
               <div className="font-display text-base font-extrabold text-[#0E0E0E]">
-                {isMs ? '3 Kategori Kerja' : '3 Work Categories'}
+                {isMs ? '4 Kategori Permohonan' : '4 Application Categories'}
               </div>
               <p className="text-xs leading-relaxed text-[#525252]">
                 {isMs
-                  ? 'Cadangan Baru, Tambahan & Ubahsuai, dan Pindaan Pelan.'
-                  : 'Cadangan Baru, Tambahan & Ubahsuai, and Pindaan Pelan.'}
+                  ? 'Cadangan Baru, Tambahan & Ubahsuai, Permit Sementara, & Bangunan Sementara.'
+                  : 'New Proposal, Addition & Alteration, Temporary Permit, & Temporary Building.'}
               </p>
             </div>
           </div>
@@ -567,17 +571,10 @@ export function IntroductionView({
 
           <div className="lg:col-span-8 space-y-3 border-t lg:border-t-0 lg:border-l border-[#0E0E0E] pt-5 lg:pt-0 lg:pl-8">
             <blockquote className="font-display text-lg sm:text-xl lg:text-2xl font-bold leading-snug tracking-[-0.02em] text-[#0E0E0E]">
-              To establish Malaysia&apos;s leading intelligent submission preparation platform that
-              standardizes and simplifies building approval documentation for all Architecture,
-              Engineering, and Construction professionals.
+              {isMs
+                ? 'Menjadi platform penyediaan dokumen permohonan kelulusan bangunan berteknologi pintar yang terunggul di Malaysia, dengan matlamat menyeragamkan dan mempermudah proses dokumentasi bagi semua profesional dalam industri Seni Bina, Kejuruteraan dan Pembinaan (AEC)'
+                : "To establish Malaysia's leading intelligent submission preparation platform that standardizes and simplifies building approval documentation for all Architecture, Engineering, and Construction professionals."}
             </blockquote>
-            {isMs && (
-              <p className="text-xs sm:text-sm leading-relaxed text-[#525252]">
-                Mewujudkan platform penyediaan dokumen penyerahan pintar terkemuka di Malaysia yang
-                menyeragamkan serta memudahkan dokumentasi kelulusan bangunan untuk semua
-                profesional Seni Bina, Kejuruteraan, dan Pembinaan.
-              </p>
-            )}
           </div>
         </div>
       </section>

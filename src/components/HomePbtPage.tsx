@@ -12,7 +12,7 @@ interface HomePbtPageProps {
   onSelectPbt: (pbt: PbtInfo) => void;
 }
 
-const HERO_IMAGE_SRC = '/src/assets/images/hero_monograph_facade_1795891129636.jpg';
+const HERO_IMAGE_SRC = '/src/assets/images/hero_fig01_tropical.jpeg';
 
 export function HomePbtPage({ language, copy, onSelectPbt }: HomePbtPageProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -106,7 +106,7 @@ export function HomePbtPage({ language, copy, onSelectPbt }: HomePbtPageProps) {
                   alt="Fasad seni bina moden tropika Malaysia dalam monokrom kontras tinggi"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
-                  className="h-full w-full object-cover grayscale contrast-125"
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 <div className="flex h-full min-h-[260px] items-center justify-center bg-[#F4F4F1] p-8 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#525252]">

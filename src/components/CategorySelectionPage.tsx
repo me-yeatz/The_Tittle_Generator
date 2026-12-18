@@ -33,6 +33,20 @@ interface CategorySelectionPageProps {
 }
 
 const STUDIO_IMAGE_SRC = '/src/assets/images/atelier_drafting_desk_1795891129510.jpg';
+const MBSA_FIG02_IMAGE_SRC = '/src/assets/images/mbsa_fig02_gemini_f1ff06.jpeg';
+const MBSJ_FIG02_IMAGE_SRC = '/src/assets/images/mbsj_fig02_gemini.jpeg';
+const MPKJ_FIG02_IMAGE_SRC = '/src/assets/images/mpkj_fig02_gemini.jpeg';
+const MBPJ_FIG02_IMAGE_SRC = '/src/assets/images/mbpj_fig02_gemini.jpeg';
+const MPSEPANG_FIG02_IMAGE_SRC = '/src/assets/images/mpsepang_fig02_gemini.jpeg';
+
+/** Sub-struktur paparan KEBENARAN MERANCANG untuk modul MBSA. */
+const PLANNING_SUBSTRUCTURE = [
+  'PENDIRIAN BANGUNAN',
+  'SUSUNATUR',
+  'PERUBAHAN MATERIAL',
+  'LANJUTAN KELULUSAN KM',
+  'PENGECUALIAN KEBENARAN MERANCANG (ExPA)',
+] as const;
 
 export function CategorySelectionPage({
   selectedPbt,
@@ -46,6 +60,9 @@ export function CategorySelectionPage({
   const [selectedCategory, setSelectedCategory] = useState<SubmissionCategory | null>(null);
   const [studioImgFailed, setStudioImgFailed] = useState(false);
   const isPbtActive = selectedPbt.status === PbtStatus.AKTIF;
+  const isMbsa = selectedPbt.kod === 'MBSA';
+  const showPlanningStructure =
+    selectedCategory === SubmissionCategory.KEBENARAN_MERANCANG && isMbsa;
 
   const categories: Array<{
     id: SubmissionCategory;
@@ -55,31 +72,31 @@ export function CategorySelectionPage({
     active: boolean;
   }> = [
     {
-      id: SubmissionCategory.PELAN_BANGUNAN,
+      id: SubmissionCategory.KEBENARAN_MERANCANG,
       num: '01',
+      title: 'KEBENARAN MERANCANG',
+      desc: copy.catPlanningDesc,
+      active: isMbsa,
+    },
+    {
+      id: SubmissionCategory.PELAN_BANGUNAN,
+      num: '02',
       title: 'PELAN BANGUNAN',
       desc: copy.catBuildingDesc,
       active: true,
     },
     {
       id: SubmissionCategory.KERJA_TANAH,
-      num: '02',
+      num: '03',
       title: 'KERJA TANAH',
       desc: copy.catEarthworksDesc,
       active: false,
     },
     {
       id: SubmissionCategory.JALAN_PARIT,
-      num: '03',
+      num: '04',
       title: 'KERJA JALAN DAN PARIT',
       desc: copy.catRoadDrainDesc,
-      active: false,
-    },
-    {
-      id: SubmissionCategory.KEBENARAN_MERANCANG,
-      num: '04',
-      title: 'KEBENARAN MERANCANG',
-      desc: copy.catPlanningDesc,
       active: false,
     },
   ];
@@ -182,20 +199,49 @@ export function CategorySelectionPage({
 
           {/* Figura Fotografi Meja Lukisan Arkitek */}
           <figure className="border border-[#0E0E0E] bg-[#FFFFFF]">
-            <div className="aspect-[3/2] sm:aspect-[4/3] max-h-56 sm:max-h-64 w-full overflow-hidden bg-[#F4F4F1]">
-              {!studioImgFailed ? (
-                <img
-                  src={STUDIO_IMAGE_SRC}
-                  alt="Lukisan pelan seni bina, pembaris skala dan model massa di studio arkitek"
-                  referrerPolicy="no-referrer"
-                  onError={() => setStudioImgFailed(true)}
-                  className="h-full w-full object-cover grayscale contrast-125"
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center p-6 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#525252]">
-                  FIG. 02 · ARCHITECTURAL DRAFTING DESK
-                </div>
-              )}
+            <div className="aspect-[4/3] max-h-72 sm:max-h-80 w-full overflow-hidden bg-[#F4F4F1] flex items-center justify-center">
+              {(() => {
+                const figureSrc =
+                  selectedPbt.kod === 'MBSA'
+                    ? MBSA_FIG02_IMAGE_SRC
+                    : selectedPbt.kod === 'MBSJ'
+                      ? MBSJ_FIG02_IMAGE_SRC
+                      : selectedPbt.kod === 'MPKj'
+                        ? MPKJ_FIG02_IMAGE_SRC
+                        : selectedPbt.kod === 'MBPJ'
+                          ? MBPJ_FIG02_IMAGE_SRC
+                          : selectedPbt.kod === 'MPSepang'
+                            ? MPSEPANG_FIG02_IMAGE_SRC
+                            : STUDIO_IMAGE_SRC;
+                const figureAlt =
+                  selectedPbt.kod === 'MBSA'
+                    ? 'Ilustrasi arkitek AI dan pelan bangunan untuk modul MBSA'
+                    : selectedPbt.kod === 'MBSJ'
+                      ? 'Ilustrasi arkitek AI dan pelan bangunan untuk modul MBSJ'
+                      : selectedPbt.kod === 'MPKj'
+                        ? 'Ilustrasi arkitek AI dan pelan bangunan untuk modul MPKj'
+                        : selectedPbt.kod === 'MBPJ'
+                          ? 'Ilustrasi arkitek AI dan pelan bangunan untuk modul MBPJ'
+                          : selectedPbt.kod === 'MPSepang'
+                            ? 'Ilustrasi arkitek AI dan pelan bangunan untuk modul MPSepang'
+                            : 'Lukisan pelan seni bina, pembaris skala dan model massa di studio arkitek';
+                const isCustomPbtFigure =
+                  selectedPbt.kod === 'MBSA' || selectedPbt.kod === 'MBSJ' || selectedPbt.kod === 'MPKj' || selectedPbt.kod === 'MBPJ' || selectedPbt.kod === 'MPSepang';
+                return !studioImgFailed ? (
+                  <img
+                    key={figureSrc}
+                    src={figureSrc}
+                    alt={figureAlt}
+                    referrerPolicy="no-referrer"
+                    onError={() => setStudioImgFailed(true)}
+                    className={`h-full w-full object-contain ${isCustomPbtFigure ? '' : 'grayscale contrast-125'}`}
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center p-6 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#525252]">
+                    FIG. 02 · ARCHITECTURAL DRAFTING DESK
+                  </div>
+                );
+              })()}
             </div>
             <figcaption className="flex items-center justify-between border-t border-[#0E0E0E] px-4 py-2 font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#525252]">
               <span>FIG. 02</span>
@@ -406,7 +452,49 @@ export function CategorySelectionPage({
             </section>
           )}
 
-          {selectedCategory && selectedCategory !== SubmissionCategory.PELAN_BANGUNAN && (
+          {showPlanningStructure && (
+            <section className="border border-[#0E0E0E] bg-[#FFFFFF] p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#D4D4D0]">
+                <div className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#0E0E0E]">
+                  03 / {copy.planningTreeTitle}
+                </div>
+                <p className="text-xs text-[#525252]">{copy.planningTreeHint}</p>
+              </div>
+
+              <div>
+                <div className="inline-flex items-center gap-2.5 border border-[#0E0E0E] bg-[#0E0E0E] px-4 py-2 text-[#FFFFFF]">
+                  <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                  <span className="font-mono-tech text-xs font-bold tracking-[0.08em]">
+                    {copy.planningTreeTitle}
+                  </span>
+                </div>
+
+                {/* Struktur Cabang Garis 1px */}
+                <div className="ml-4 pl-6 pt-4 border-l border-[#0E0E0E] space-y-3">
+                  {PLANNING_SUBSTRUCTURE.map((label, idx) => (
+                    <div key={label} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-6 top-1/2 -translate-y-1/2 h-[1px] w-6 bg-[#0E0E0E]"
+                      />
+                      <div className="flex items-center gap-3.5 border border-[#0E0E0E] bg-[#FFFFFF] p-4 sm:p-5">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#0E0E0E] bg-[#F4F4F1] font-mono-tech text-xs font-bold text-[#0E0E0E]">
+                          {idx + 1}.
+                        </span>
+                        <span className="font-mono-tech text-xs sm:text-sm font-extrabold tracking-tight text-[#0E0E0E]">
+                          {label}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {selectedCategory &&
+            selectedCategory !== SubmissionCategory.PELAN_BANGUNAN &&
+            !showPlanningStructure && (
             <section className="border border-[#0E0E0E] bg-[#F4F4F1] p-6 sm:p-8 space-y-4">
               <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[#0E0E0E]">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />

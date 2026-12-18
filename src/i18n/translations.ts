@@ -34,6 +34,8 @@ export const UI_COPY = {
     catPhase2Notice:
       'Kategori ini dijadualkan untuk Fasa 2. Buat masa ini, kategori Pelan Bangunan tersedia sepenuhnya untuk modul MBSA.',
     catSwitchToBuildingBtn: 'Buka Pelan Bangunan',
+    planningTreeTitle: 'KEBENARAN MERANCANG',
+    planningTreeHint: 'Struktur permohonan Kebenaran Merancang (paparan sahaja).',
     treeCategoryTitle: 'PELAN BANGUNAN',
     treeSelectHint: 'Pilih jenis kerja di bawah PELAN BANGUNAN untuk terus ke borang:',
     treeActionStart: 'Mula Borang',
@@ -203,6 +205,8 @@ export const UI_COPY = {
     catPhase2Notice:
       'This submission category is scheduled for Phase 2. Pelan Bangunan is currently active for MBSA.',
     catSwitchToBuildingBtn: 'Open Pelan Bangunan',
+    planningTreeTitle: 'KEBENARAN MERANCANG',
+    planningTreeHint: 'Planning Permission application structure (display only).',
     treeCategoryTitle: 'PELAN BANGUNAN',
     treeSelectHint: 'Select a work category under PELAN BANGUNAN to open the form:',
     treeActionStart: 'Open Form',
